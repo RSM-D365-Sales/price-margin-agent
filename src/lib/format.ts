@@ -40,3 +40,18 @@ export function isoDaysAgo(days: number): string {
 export function isoDaysAhead(days: number): string {
   return iso(days)
 }
+
+/** $1.2M / $340K / $900 — for chart axes and dense tiles. */
+export function moneyCompact(n: number): string {
+  const a = Math.abs(n)
+  const sign = n < 0 ? '−' : ''
+  if (a >= 1_000_000) return `${sign}$${(a / 1_000_000).toFixed(a >= 10_000_000 ? 1 : 2)}M`
+  if (a >= 1_000) return `${sign}$${(a / 1_000).toFixed(a >= 100_000 ? 0 : 1)}K`
+  return `${sign}$${Math.round(a)}`
+}
+
+/** +4.2% / −3.1% from a fraction. */
+export function signedPct(fraction: number, decimals = 1): string {
+  const v = fraction * 100
+  return `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(decimals)}%`
+}

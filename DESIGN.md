@@ -374,3 +374,33 @@ The produce retarget mapped the original retail-apparel model like this:
 | Own label vs branded | Fresh-cut (`FC-*`) vs packed fresh (`PK-*`) |
 | Store estate / sell-through / weeks of supply | Ship-to customers / case sell-through / days of cover vs shelf life |
 | Gulf Coast seasonality | Per-crop Michigan harvest curves |
+
+## 9. Trade & rebate pages (`ui.tradeSuite`)
+
+Four pages ported from sibling demos and re-pointed at this workspace's data,
+switched on per scenario with `ui: { tradeSuite: true }` (on for SUNSET only,
+added for the Dec 2 2026 Mastronardi demo). They sit directly under Overview.
+
+| Page | Ported from | What it answers |
+|---|---|---|
+| **Rebate Dashboard** (`/dashboard`) | `../rebate-management-bluestem` Dashboard | Accrual position: 4-week and window accruals, weekly trend, by customer and agreement, line outcomes, exceptions to clear, month-end runs. |
+| **Trade Calendar** (`/trade-calendar`) | `../trade-promotions-1` Calendar | Account x week Gantt; drag to move/extend (week snap); item conflicts flagged live. |
+| **Sales Analytics** (`/sales-analytics`) | `../trade-promotions-1` Sales analytics | Net sales vs plan over rolling 4-4-5 fiscal periods, GP by category, territory leaderboard on GP, service KPIs, accounts needing attention. |
+| **Trade Analytics** (`/trade-analytics`) | `../trade-promotions-1` Analytics | Gross-to-net waterfall, quality of lift, spend by tactic, closed promotions ranked on true ROI with reported ROI struck through. |
+
+`src/data/trade.ts` generates everything from what the scenario already
+ships — retail customers and segments, retail pricing lines (list and cost),
+the shipment model, and the override reps as territories — with a seeded PRNG
+and every date offset from AS_OF. The trade promotions the pricing book
+already references (`TP-2026-1xx`) appear on the calendar with the same
+windows, so the Ohio pepper ad that closed with its price still live is a
+closed bar there too. One submitted event is generated to collide with the
+longest open anchored promotion, so the calendar always has a conflict to show.
+
+One definition of net sales (gross less everyday allowance, promo
+off-invoice, bill-back/scan-back claims and display/feature fees) feeds all
+four pages, so Sales Analytics and Trade Analytics reconcile exactly. Core
+lines are more price-elastic but leak more lift to cannibalisation and the
+post-promo dip, so most core events lose money on true ROI while most
+specialty events do not — the same argument §1 makes about price. The Setup
+reconciliation table adds the trade totals when the suite is on.

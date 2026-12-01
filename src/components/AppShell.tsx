@@ -1,13 +1,17 @@
 import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { ChatPanel } from './ChatPanel'
-import { AS_OF, BRAND, COPY, CURRENT_SEASON, Logo } from '../lib/config'
+import { AS_OF, BRAND, COPY, CURRENT_SEASON, Logo, UI } from '../lib/config'
 import { shortDate } from '../lib/format'
 import rsmLogoWhite from '../assets/rsmus-logo-white.png'
 import { SIMULATOR } from '../data/mockData'
 
 const ALL_NAV = [
   { to: '/', label: 'Overview', glyph: '◈', end: true },
+  { to: '/dashboard', label: 'Rebate Dashboard', glyph: '▦', needsTrade: true },
+  { to: '/trade-calendar', label: 'Trade Calendar', glyph: '▤', needsTrade: true },
+  { to: '/sales-analytics', label: 'Sales Analytics', glyph: '◔', needsTrade: true },
+  { to: '/trade-analytics', label: 'Trade Analytics', glyph: '⇲', needsTrade: true, divider: true },
   { to: '/overrides', label: 'Override Audit', glyph: '✎' },
   { to: '/threshold-test', label: 'Margin Threshold Test', glyph: '◮' },
   { to: '/price-simulator', label: 'Price Simulator', glyph: '⊞', needsSimulator: true },
@@ -18,7 +22,9 @@ const ALL_NAV = [
 ]
 
 /** The simulator only shows for scenarios that ship a trade agreement journal. */
-const NAV = ALL_NAV.filter((n) => !('needsSimulator' in n) || SIMULATOR !== undefined)
+const NAV = ALL_NAV.filter(
+  (n) => (!('needsSimulator' in n) || SIMULATOR !== undefined) && (!('needsTrade' in n) || UI.tradeSuite),
+)
 
 export function AppShell() {
   const [chatOpen, setChatOpen] = useState(false)
@@ -64,7 +70,9 @@ export function AppShell() {
               key={n.to}
               to={n.to}
               end={n.end}
-              className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+              className={({ isActive }) =>
+                `nav-link${isActive ? ' active' : ''}${'divider' in n && n.divider ? ' nav-divider' : ''}`
+              }
             >
               <span className="glyph">{n.glyph}</span>
               {n.label}

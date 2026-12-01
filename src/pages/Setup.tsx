@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react'
 import { reconciliation } from '../data/mockData'
+import { tradeReconciliation } from '../data/trade'
 import {
   BRAND,
   COPY,
   SCENARIO_KEY,
   DEFAULT_RETAIL_MARGIN_TARGET,
   DEFAULT_FOODSERVICE_MARGIN_FLOOR,
+  UI,
 } from '../lib/config'
 import { useToast } from '../components/useToast'
 
@@ -15,7 +17,10 @@ export function Setup() {
   const [foodserviceFloor, setFoodserviceFloor] = useState(DEFAULT_FOODSERVICE_MARGIN_FLOOR)
   const [, showToast, toastNode] = useToast()
 
-  const recon = useMemo(() => reconciliation(minMargin), [minMargin])
+  const recon = useMemo(
+    () => [...reconciliation(minMargin), ...(UI.tradeSuite ? tradeReconciliation() : [])],
+    [minMargin],
+  )
 
   return (
     <>

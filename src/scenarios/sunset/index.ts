@@ -24,5 +24,6 @@ export const scenario: Scenario = {
   // Requested for the Mastronardi build: no floor KPI on the Overview, no
   // floor KPI or "below floor only" filter on the Override Audit. Floors
   // still drive the Margin Threshold Test and the reprice guardrail.
-  ui: { overviewFloorKpi: false, overrideFloorFilter: false },
+  // Trade & rebate pages added for the Dec 2 2026 demo.
+  ui: { overviewFloorKpi: false, overrideFloorFilter: false, tradeSuite: true },
 }

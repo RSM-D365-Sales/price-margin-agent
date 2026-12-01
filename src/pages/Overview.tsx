@@ -11,9 +11,39 @@ import {
 } from '../models/types'
 import { money0, num, pct, shortDate } from '../lib/format'
 import { AS_OF, COPY, CURRENT_SEASON, DEFAULT_RETAIL_MARGIN_TARGET, LINES, UI, iso } from '../lib/config'
+
+const TRADE_CARDS = UI.tradeSuite
+  ? [
+      {
+        to: '/dashboard',
+        glyph: '▦',
+        title: 'Rebate Dashboard',
+        body: 'Rebate accrual position across every active agreement — weekly trend, accrual by customer and agreement, line outcomes, and the exceptions to clear before month-end posts.',
+      },
+      {
+        to: '/trade-calendar',
+        glyph: '▤',
+        title: 'Trade Calendar',
+        body: 'Every trade promotion by account and week. Drag to move or extend an event; overlapping events on the same item are flagged before approval.',
+      },
+      {
+        to: '/sales-analytics',
+        glyph: '◔',
+        title: 'Sales Analytics',
+        body: 'Net sales against plan by fiscal period, gross profit by category, territories ranked on profit, and the accounts that need a conversation.',
+      },
+      {
+        to: '/trade-analytics',
+        glyph: '⇲',
+        title: 'Trade Analytics',
+        body: 'Gross-to-net waterfall, quality of lift, spend by tactic, and every closed promotion ranked on true ROI — not the number the buyer reports.',
+      },
+    ]
+  : []
 import { Kpi } from '../components/Kpi'
 
 const CARDS = [
+  ...TRADE_CARDS,
   {
     to: '/overrides',
     glyph: '✎',

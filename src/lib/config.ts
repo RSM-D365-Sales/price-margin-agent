@@ -18,6 +18,7 @@ export const Logo = scenario.Logo
 export const UI = {
   overviewFloorKpi: scenario.ui?.overviewFloorKpi ?? true,
   overrideFloorFilter: scenario.ui?.overrideFloorFilter ?? true,
+  tradeSuite: scenario.ui?.tradeSuite ?? false,
 }
 
 /**

@@ -29,7 +29,7 @@ export const BRAND = {
  * data.ts is an offset from this value — move it before the meeting and the
  * whole book slides with it.
  */
-export const AS_OF = '2026-11-23'
+export const AS_OF = '2026-12-02'
 
 /** Same guardrails as the default scenario, so the beats hold. */
 export const RETAIL_MARGIN_TARGET = 25

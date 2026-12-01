@@ -186,6 +186,12 @@ export interface ScenarioUi {
   overviewFloorKpi?: boolean
   /** Override Audit: the "Below price floor" KPI and the "Below floor only" checkbox. */
   overrideFloorFilter?: boolean
+  /**
+   * Trade & rebate pages (Rebate Dashboard, Trade Calendar, Sales Analytics,
+   * Trade Analytics), generated from the scenario's data in
+   * src/data/trade.ts. Absent → hidden, so existing builds are unchanged.
+   */
+  tradeSuite?: boolean
 }
 
 export interface Scenario {

@@ -9,3 +9,4 @@ dist/
 demo-kit/out/
 dist-rimex/
 dist-sunset/
+dist-*.backup-*/
